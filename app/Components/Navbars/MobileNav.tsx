@@ -51,7 +51,7 @@ const MobileNav = () => {
       </button>
 
       <AnimatePresence mode="wait">
-        {isMenuOpened && <MobileNavMenu />}
+        {isMenuOpened && <MobileNavMenu onNavigate={() => setIsMenuOpened(false)} />}
       </AnimatePresence>
     </header>
   );

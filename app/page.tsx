@@ -1,18 +1,3 @@
-import Contact from "./Components/Home/Contact/Contact";
-import Hero from "./Components/Home/Hero";
-import OurWork from "./Components/Home/OurWork/OurWork";
-import WhatWeDoSection from "./Components/Home/WhatWeDo/WhatWeDoSection";
-import WorkProcessSection from "./Components/Home/WorkProcess/WorkProcessSection";
-
-export default function Home() {
-  return (
-    <>
-      <Hero />
-      <section id="services"><WhatWeDoSection /></section>
-      
-      <OurWork />
-      <WorkProcessSection />
-      <Contact />
-    </>
-  );
-}
+// Почетната страница е новиот дизајн (app/v2).
+// За враќање на стариот дизајн сменете "./v2/HomeV2" во "./_original/page".
+export { default, metadata } from "./v2/HomeV2";

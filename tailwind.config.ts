@@ -21,7 +21,7 @@ export default {
         footerBlue: '#1D2E42'
       },
       fontFamily: {
-        sans: ['Jost', 'sans-serif']
+        sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif']
       },
     },
   },

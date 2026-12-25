@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { links } from "./CentralLinksWrapper";
 import MobileNavLink from "./MobileNavLink";
 
-const MobileNavMenu = () => {
+const MobileNavMenu = ({ onNavigate }: { onNavigate: () => void }) => {
   return (
       <motion.div
         key={"mobileNav"}
@@ -18,7 +18,7 @@ const MobileNavMenu = () => {
           style={{ borderTop: "0.5px solid #18293C" }}
         >
           <ul>
-            {links.map((l) => <MobileNavLink key={l.link} item={l} />)}
+            {links.map((l) => <MobileNavLink key={l.link} item={l} onNavigate={onNavigate} />)}
           </ul>
         </div>
       </motion.div>

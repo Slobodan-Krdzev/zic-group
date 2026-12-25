@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import { Jost } from "next/font/google";
 import Footer from "./Components/Footer/Footer";
 import "./globals.css";
 import MobileNav from "./Components/Navbars/MobileNav";
 import Navbar from "./Components/Navbars/Navbar";
 import MotionSlideOpacity from "./Components/Reusables/MotionSlideOpacity";
 
-const jostSans = Jost({
-  variable: "--font-jost-sans",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "ZicGroup",
-  description: "ZicGroupBPO",
+  title: "Zic Group, Видео продукција за бизниси",
+  description:
+    "Видео продукција за бизниси во Македонија: месечни видеа за социјални мрежи, брендинг видеа и партнерства.",
 };
 
 export default function RootLayout({
@@ -22,8 +17,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${jostSans.variable} antialiased`}>
+    <html lang="mk">
+      <body className="antialiased">
       <MotionSlideOpacity direction="y">
         <Navbar />
 

@@ -2,13 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
-
 *{
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Jost', sans-serif;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   scroll-behavior: smooth;
 }
 
@@ -126,3 +124,165 @@ body{
   }
 }
 
+
+/* Helvetica Neue Bold за наслови и копчиња */
+h1, h2, h3, h4, button, a.rounded-xl {
+  font-weight: 700;
+}
+
+/* Стаклени картички со сина брендинг светлина (секција „Нашите партнери“) */
+.glassCard {
+  position: relative;
+  padding: 10px;
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 45%, rgba(75, 179, 255, 0.08));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 0 25px rgba(0, 116, 228, 0.45),
+    0 0 40px rgba(0, 116, 228, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 0 20px rgba(75, 179, 255, 0.08);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.glassCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(75, 179, 255, 0.6);
+  box-shadow:
+    0 0 35px rgba(75, 179, 255, 0.7),
+    0 0 50px rgba(0, 116, 228, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0 25px rgba(75, 179, 255, 0.15);
+}
+
+.glassPlay {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  font-size: 1.5rem;
+  color: white;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 20px rgba(75, 179, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.glassCard:hover .glassPlay {
+  transform: scale(1.1);
+}
+
+/* Карусел за видеа: стаклени стрелки и сини точки */
+.glassArrow {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  font-size: 1.25rem;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 18px rgba(0, 116, 228, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
+}
+.glassArrow:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 28px rgba(75, 179, 255, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.glassArrow.swiper-button-disabled {
+  opacity: 0.3;
+  cursor: default;
+  transform: none;
+}
+.vg-dots .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  margin: 0 !important;
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+.vg-dots .swiper-pagination-bullet-active {
+  width: 28px;
+  border-radius: 9999px;
+  background: #4BB3FF;
+  box-shadow: 0 0 12px rgba(75, 179, 255, 0.9);
+}
+
+@media (max-width: 640px) {
+  .glassPlay {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.1rem;
+  }
+}
+
+/* Стаклена лента со логоа на партнери */
+.logoStrip {
+  --logo-scale: 1;
+  position: relative;
+  overflow: hidden;
+  padding: 26px 0;
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 50%, rgba(75, 179, 255, 0.08));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 0 25px rgba(0, 116, 228, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 0 20px rgba(75, 179, 255, 0.06);
+}
+
+.logoViewport {
+  /* меко исчезнување на логоата на левиот и десниот раб */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.logoTrack {
+  display: flex;
+  align-items: center;
+  gap: 72px;
+  width: max-content;
+  padding-left: 72px;
+  animation: logoScroll 35s linear infinite;
+}
+
+.logoStrip:hover .logoTrack {
+  animation-play-state: paused;
+}
+
+.logoItem {
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+  opacity: 0.7;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.logoItem:hover {
+  opacity: 1;
+  filter: brightness(0) invert(1) drop-shadow(0 0 10px rgba(75, 179, 255, 0.9));
+}
+
+@keyframes logoScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logoTrack { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .logoStrip { --logo-scale: 0.6; padding: 18px 0; }
+  .logoTrack { gap: 44px; padding-left: 44px; }
+}

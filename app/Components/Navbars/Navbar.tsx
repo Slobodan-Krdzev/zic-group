@@ -31,9 +31,9 @@ const Navbar = () => {
         <CentralLinksWrapper />
         <div className="w-1/3 flex justify-end">
           <BtnOrLink
-            text={"Contact"}
+            text={"Испрати барање"}
             isLink={true}
-            link="/contact"
+            link="/#contact"
             textColor="black"
           />
         </div>

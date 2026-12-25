@@ -11,38 +11,27 @@ export const footerLists: {
     }[]
 }[] =
  [{
-    title: 'Services',
-    links: [{
-        text: 'Web Dev',
-    },{
-        text: 'Software',
-    },{
-        text: 'Video',
-    },{
-        text: 'Photo',
-    },
-    
-]
+    title: 'Услуги',
+    links: [
+      { text: 'Месечен пакет', link: '/#packages' },
+      { text: 'Брендинг видео', link: '/#packages' },
+      { text: 'Партнерство', link: '/#packages' },
+    ],
 },{
-    title: 'Resources',
-    links: [{
-        text: 'Our Work',
-        link: '/projects'
-    }
-]
+    title: 'Компанија',
+    links: [
+      { text: 'Процес', link: '/#process' },
+      { text: 'Чести прашања', link: '/#faq' },
+      { text: 'Контакт', link: '/#contact' },
+    ],
 },{
-    title: 'Legal',
-    links: [{
-        text: '+389 78 728 336',
-    },{
-        text: 'info@zicgroupbpo.com',
-    },{
-        text: 'Belgradska 16',
-    },
-    {
-        text: 'Gevgelija, N.Macedonia',
-    }
-]
+    title: 'Контакт',
+    links: [
+      { text: '+389 78 728 336', link: 'tel:+38978728336' },
+      { text: 'info@zicgroupbpo.com', link: 'mailto:info@zicgroupbpo.com' },
+      { text: 'Белградска 16' },
+      { text: 'Гевгелија, Македонија' },
+    ],
 }];
 
 export const socialIcons:{
@@ -67,23 +56,26 @@ const Footer = () => {
           <div className="w-full lg:w-1/2">
             <LogoWrapper />
             <p className="mt-6 text-xl">
-              Lorem Ipsum has been the industrys standard dummy text ever since
-              the 1500s, when an unknown printer took a galley of type and
-              scrambled it to make a type specimen book.
+              Видео продукција за бизниси, од идеја до објава. Стратегија,
+              сценарио, снимање и монтажа на едно место.
             </p>
           </div>
           <div className="w-full lg:w-1/2 flex flex-col md:flex-row justify-start lg:justify-end gap-8 ">
             {footerLists.map(list => <div key={list.title}>
                 <h4 className="mb-6 font-semibold text-xl">{list.title}</h4>
                 <ul>
-                    {list.links.map(link => (link.link ? <li key={link.link} className="mb-4"><Link href={link.link} className="hover:text-textMain transition-all ease-in-out hover:scale-105">{link.text}</Link></li> : <p key={link.text} className="hover:text-textMain transition-all ease-in-out hover:scale-105">{link.text}</p>) )}
+                    {list.links.map(link => (
+                      <li key={link.text} className="mb-4">
+                        {link.link ? <Link href={link.link} className="hover:text-textMain transition-all ease-in-out">{link.text}</Link> : link.text}
+                      </li>
+                    ))}
                 </ul>
             </div>)}
           </div>
         </div>
 
         <div className="flex flex-col md:flex-row items-start justify-between md:items-center gap-6 pt-6">
-            <p className="w-full md:w-1/2">© 2025 ZICGROUPBPO All rights reserved</p>
+            <p className="w-full md:w-1/2">© 2027 ZICGROUPBPO All rights reserved</p>
             <div className="w-full md:w-1/2 flex justify-start md:justify-end items-center gap-12">
                 {socialIcons.map(icon => <Link href={icon.link} key={icon.link} target="_blank"><Image src={icon.icon} alt={icon.link} width={30} height={30}/></Link>)}
             </div>
