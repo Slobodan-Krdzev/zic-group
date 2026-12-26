@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import Footer from "./Components/Footer/Footer";
 import "./globals.css";
 import MobileNav from "./Components/Navbars/MobileNav";
@@ -28,6 +29,7 @@ export default function RootLayout({
         {children}
         <Footer />
       </body>
+      <GoogleAnalytics gaId="G-J3DP3WL2C8" />
     </html>
   );
 }
